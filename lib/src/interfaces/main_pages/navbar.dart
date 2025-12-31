@@ -22,22 +22,25 @@ class _NavBarState extends ConsumerState<NavBar> {
   static const List<Widget> _widgetOptions = <Widget>[
     HomePage(),
     CampaignPage(),
-    NewsListPage(),
+    // NewsListPage(),
     ProfilePage(),
   ];
 
   static const List<String> _inactiveIcons = [
+    // 'assets/svg/inactive_home.svg',
+    // 'assets/svg/inactive_campaign.svg',
+    // 'assets/svg/inactive_news.svg',
+    // 'assets/svg/inactive_profile.svg',
     'assets/svg/inactive_home.svg',
-    'assets/svg/inactive_campaign.svg',
-    'assets/svg/inactive_news.svg',
-    'assets/svg/inactive_profile.svg',
+    'assets/svg/inactive_feed.svg',
+    'assets/svg/active_profile.svg'
+
   ];
 
   static const List<String> _activeIcons = [
     'assets/svg/active_home.svg',
-    'assets/svg/active_campaign.svg',
-    'assets/svg/active_news.svg',
-    'assets/svg/active_profile.svg',
+    'assets/svg/active_feed.svg',
+    'assets/svg/active_profile.svg'
   ];
 
   @override
@@ -68,10 +71,13 @@ class _NavBarState extends ConsumerState<NavBar> {
     final selectedIndex = ref.watch(selectedIndexProvider);
 
     final List<String> labels = [
-      'home'.tr(),
-      'campaigns'.tr(),
-      'news'.tr(),
-      'profile'.tr(),
+      'Home',
+      'Feed',
+      'Profile'
+      // 'home'.tr(),
+      // 'campaigns'.tr(),
+      // 'news'.tr(),
+      // 'profile'.tr(),
     ];
 
     return PopScope(
@@ -105,7 +111,7 @@ class _NavBarState extends ConsumerState<NavBar> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Row(
-                      children: List.generate(4, (index) {
+                      children: List.generate(3, (index) {
                         final bool isSelected = selectedIndex == index;
                         return Expanded(
                           child: GestureDetector(
